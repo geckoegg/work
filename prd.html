@@ -1,0 +1,171 @@
+# 全村的希望麵包工廠 - 溫馨手感風
+
+## Product Overview
+
+**The Pitch:** 傳遞鄉村溫暖的線上麵包坊資訊站。透過手繪質感的視覺與大地色系，將一間位於桃園觀音區的在地烘焙坊轉化為數位世界裡的避風港。
+
+**For:** 熱愛在地手作烘焙的饕客、尋找週末小旅行踩點的都市人，以及支持地方創生的社區居民。
+
+**Device:** desktop
+
+**Design Direction:** 溫馨手作風（Artisanal & Warm）。運用未漂白牛皮紙般的溫潤底色、不規則的手繪邊框、以及圓潤親切的字體，營造剛出爐麵包般的誘人氛圍。
+
+**Inspired by:** OYATSU TOWN (Japan), Kurashicom (北歐、暮らしの道具店)
+
+---
+
+## Screens
+
+- **首頁 (Home):** 傳遞品牌核心標語與最新出爐視覺
+- **招牌麵包 (Menu):** 展示嚴選食材與手作麵包品項
+- **村莊故事 (Our Story):** 講述工廠成立背景與社區連結
+- **來訪地圖 (Visit Us):** 營業時間、交通資訊與 Google Map 整合
+
+---
+
+## Key Flows
+
+**規劃探店行程:** 使用者查看營業時間並規劃前往路線
+
+1. User is on **首頁** -> sees 頂部導覽列的「來訪地圖」按鈕
+2. User clicks **「來訪地圖」** -> 平滑捲動或跳轉至地圖頁面
+3. User sees 結構化營業時間與嵌入式 Google Map，並可點擊「開啟導航」按鈕
+
+---
+
+<details>
+<summary>Design System</summary>
+
+## Color Palette
+
+- **Primary:** `#D4A373` - 烤焦糖色，用於主要按鈕與強調標籤
+- **Background:** `#FAEDCD` - 暖麥色，全站背景
+- **Surface:** `#FEFAE0` - 奶油白，卡片與彈出視窗底色
+- **Text:** `#4A3B32` - 碳烤咖啡色，主內文與標題
+- **Muted:** `#D2C5A5` - 燕麥灰，分隔線、次要文字、框線
+- **Accent:** `#E07A5F` - 陶土紅，營業中提示、重要公告、Hover 狀態
+
+## Typography
+
+- **Headings:** `'Zen Maru Gothic', 'SetoFont', sans-serif`, 700, 32-48px
+- **Body:** `'Shippori Mincho', serif`, 400, 18px
+- **Small text:** `'Shippori Mincho', serif`, 400, 15px
+- **Buttons:** `'Zen Maru Gothic', sans-serif`, 500, 16px
+
+**Style notes:** 捨棄銳利直線，大量運用 `24px` 圓角與不規則的手繪感 SVG 邊框。陰影採用帶有暖色調的微暈染效果（`0 8px 24px rgba(74, 59, 50, 0.08)`），營造如同實體紙張堆疊的立體感。
+
+## Design Tokens
+
+```css
+:root {
+  --color-primary: #D4A373;
+  --color-background: #FAEDCD;
+  --color-surface: #FEFAE0;
+  --color-text: #4A3B32;
+  --color-muted: #D2C5A5;
+  --color-accent: #E07A5F;
+  --font-heading: 'Zen Maru Gothic', 'SetoFont', sans-serif;
+  --font-body: 'Shippori Mincho', serif;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-blob: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 80px;
+}
+```
+
+</details>
+
+---
+
+<details>
+<summary>Screen Specifications</summary>
+
+### 首頁 (Home)
+
+**Purpose:** 吸引目光，建立品牌第一印象與溫馨感
+
+**Layout:** 全螢幕英雄區塊（Hero Section），左側標語與副文，右側手繪風麵包插圖或去背實體照片。
+
+**Key Elements:**
+- **Hero Title:** `每一口，都是村子裡的溫暖希望。`，`48px`，字體顏色 `#4A3B32`，帶有微小的 `#D4A373` 底線點綴。
+- **Primary CTA:** 「今日出爐品項」按鈕，`#D4A373` 背景，`24px` 圓角，Hover 時微微放大縮放。
+- **Social Links:** Facebook 與 Instagram 手繪感 Icon，懸浮於右上角。
+
+**States:**
+- **Loading:** 顯示一顆小麵包 SVG 原地彈跳動畫。
+
+**Components:**
+- **Header:** `80px` 高度，透明背景但向下滾動時漸變為 `#FEFAE0`，`0 2px 10px rgba(0,0,0,0.05)` 陰影。
+
+**Interactions:**
+- **Hover CTA:** 背景變為 `#E07A5F`，位移 `Y:-2px`，過渡時間 `0.3s ease`。
+
+**Responsive:**
+- **Desktop:** 左標題右圖片，`1200px` 最大寬度置中。
+
+### 招牌麵包 (Menu)
+
+**Purpose:** 展示核心商品，誘發食慾
+
+**Layout:** 三欄式網格排列（3-column grid），上方帶有波浪狀分隔線切換區域背景。
+
+**Key Elements:**
+- **Section Title:** `今日新鮮出爐`，置中，上方點綴麥穗小插圖。
+- **Product Card:** `320px` 寬，`#FEFAE0` 背景，`24px` 圓角，圖片採不規則遮罩（Blob shape）。
+- **Price Tag:** 手寫風數字，`#E07A5F` 顏色，`20px` 大小。
+
+**Components:**
+- **Card Content:** 麵包名稱、簡短描述（例：「採用自培野生酵母，外酥內軟」）、價格。
+
+**Interactions:**
+- **Hover Card:** 卡片整體上浮 `4px`，圖片輕微放大 `1.05x`。
+
+### 村莊故事 (Our Story)
+
+**Purpose:** 建立情感連結與在地認同
+
+**Layout:** 錯落的圖文排版（Z-pattern layout），文字區塊搭配拍立得相框風格的照片。
+
+**Key Elements:**
+- **Story Text:** `18px`，`1.8` 行高，講述廢棄工廠改建為麵包坊的歷史。
+- **Polaroid Image:** 白色邊框，底部留白 `32px`，帶有輕微手寫標註與 `3deg` 旋轉。
+- **Quote Block:** 左側 `4px` 粗的 `#D4A373` 邊框，背景微透 `#D4A373` 10% 顏色。
+
+### 來訪地圖 (Visit Us)
+
+**Purpose:** 提供實用的交通與營業資訊
+
+**Layout:** 左右雙欄，左側營業資訊卡片，右側滿版嵌入地圖。
+
+**Key Elements:**
+- **Hours Timeline:** 垂直結構化列表，左側畫有手繪虛線與節點。
+  - 星期四至星期五：`12:00 – 18:00`
+  - 星期六至星期日：`10:30 – 18:00`
+  - 星期一：`12:00 – 18:00`
+  - 星期二至星期三：`公休`（標記紅色 `#E07A5F`）
+- **Address Block:** `328桃園市觀音區福新路646號`，附帶「複製地址」的精巧按鈕。
+- **Map Embed:** `100%` 寬，`400px` 高，`24px` 圓角，外層覆蓋淡色遮罩以融入整體大地色調（透過 CSS mix-blend-mode 或 map styles）。
+
+**Components:**
+- **Footer:** 包含版權聲明、再次提示社群連結、底部波浪邊緣裝飾。
+
+</details>
+
+---
+
+<details>
+<summary>Build Guide</summary>
+
+**Stack:** HTML + Tailwind CSS v3 + Google Fonts
+
+**Build Order:**
+1. **Design Tokens & Base Styles** - 設定 Tailwind `tailwind.config.js` 的自訂顏色、字型與圓角，這是手感風的核心。
+2. **Global Components** - 實作 Header, Footer 與共用按鈕樣式。
+3. **Hero Section (Home)** - 建立第一印象，調整文字層級與 SVG 裝飾。
+4. **Hours & Location (Visit Us)** - 實作時間軸 UI 與 Google Map 嵌入。
+5. **Menu & Story** - 完成卡片與錯落圖文排版。
+
+</details>

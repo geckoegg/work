@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>全村的希望麵包工廠</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;900&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ec7f13",
+            "background-light": "#f8f7f6",
+            "background-dark": "#221910",
+            "brand-surface": "#FEFAE0",
+            "brand-text": "#4A3B32",
+            "brand-accent": "#E07A5F"
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Lexend', sans-serif;
+      background-color: #FAEDCD;
+      /* Warm wheat background */
+      color: #4A3B32;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* Bouncing bread animation */
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    .animate-bounce-custom {
+      animation: bounce 1s infinite ease-in-out;
+    }
+
+    /* Header scroll transition simulation */
+    .header-scrolled {
+      background-color: #FEFAE0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Decorative underline */
+    .title-underline {
+      position: relative;
+      display: inline-block;
+    }
+
+    .title-underline::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background-color: theme('colors.primary');
+      border-radius: theme('borderRadius.full');
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    /* Blob shape for image */
+    .blob-mask {
+      border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col group/design-root">
+  <!-- Loading Overlay (Simulated via inline styles for demo, usually controlled by JS) -->
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-[#FAEDCD] transition-opacity duration-500 opacity-0 pointer-events-none"
+    id="loading-overlay">
+    <div class="animate-bounce-custom w-16 h-16 text-primary">
+      <svg fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11 19.93C7.06 19.43 4 16.05 4 12C4 7.95 7.06 4.57 11 4.07V19.93ZM13 4.07C16.94 4.57 20 7.95 20 12C20 16.05 16.94 19.43 13 19.93V4.07Z">
+        </path>
+      </svg>
+    </div>
+  </div>
+  <!-- Main Content Wrapper -->
+  <div class="relative flex h-auto min-h-screen w-full flex-col">
+    <div class="layout-container flex h-full grow flex-col">
+      <div class="px-40 flex flex-1 justify-center py-5">
+        <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+          <!-- Shared Header Component -->
+          <header
+            class="flex items-center justify-between whitespace-nowrap px-10 py-3 h-[80px] sticky top-0 z-40 transition-colors duration-300 bg-transparent hover:bg-brand-surface hover:shadow-sm">
+            <div class="flex items-center gap-4 text-[#1b140d]">
+              <div class="size-4">
+                <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path clip-rule="evenodd"
+                    d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z"
+                    fill="currentColor" fill-rule="evenodd"></path>
+                </svg>
+              </div>
+              <h2 class="text-[#1b140d] text-lg font-bold leading-tight tracking-[-0.015em]">全村的希望麵包工廠</h2>
+            </div>
+            <div class="flex flex-1 justify-end gap-8">
+              <div class="flex items-center gap-9">
+                <a class="text-[#1b140d] text-sm font-medium leading-normal hover:text-primary transition-colors"
+                  href="index.html">首頁</a>
+                <a class="text-[#1b140d] text-sm font-medium leading-normal hover:text-primary transition-colors"
+                  href="menu.html">招牌麵包</a>
+                <a class="text-[#1b140d] text-sm font-medium leading-normal hover:text-primary transition-colors"
+                  href="our_story.html">村莊故事</a>
+                <a class="text-[#1b140d] text-sm font-medium leading-normal hover:text-primary transition-colors"
+                  href="visit_us.html">來訪地圖</a>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 bg-[#f3ede7] text-[#1b140d] gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-[#e6dfd8] transition-colors">
+                  <div class="text-[#1b140d]" data-icon="FacebookLogo" data-size="20px" data-weight="regular">
+                    <svg fill="currentColor" height="20px" viewbox="0 0 256 256" width="20px"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z">
+                      </path>
+                    </svg>
+                  </div>
+                </button>
+                <button
+                  class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 bg-[#f3ede7] text-[#1b140d] gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5 hover:bg-[#e6dfd8] transition-colors">
+                  <div class="text-[#1b140d]" data-icon="InstagramLogo" data-size="20px" data-weight="regular">
+                    <svg fill="currentColor" height="20px" viewbox="0 0 256 256" width="20px"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z">
+                      </path>
+                    </svg>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </header>
+          <!-- Hero Section -->
+          <main class="flex-1 flex items-center min-h-[calc(100vh-120px)] mt-4">
+            <div class="@container w-full">
+              <div class="flex flex-col gap-12 px-4 py-10 @[864px]:flex-row items-center justify-between">
+                <!-- Left: Text & CTA -->
+                <div class="flex flex-col gap-8 @[480px]:min-w-[500px] max-w-2xl z-10">
+                  <div class="flex flex-col gap-4 text-left">
+                    <h1
+                      class="text-brand-text text-5xl font-black leading-[1.2] tracking-[-0.02em] @[1024px]:text-[56px]">
+                      <span class="title-underline">全村的希望</span>，<br />從剛出爐的麥香開始。</h1>
+                    <p class="text-brand-text text-lg font-medium leading-relaxed mt-2 opacity-90">
+                      傳遞鄉村溫暖的線上麵包坊資訊站。手工揉製，新鮮出爐，感受大地的餽贈。
+                    </p>
+                  </div>
+                  <div class="pt-4">
+                    <a href="menu.html"
+                      class="flex min-w-[140px] max-w-fit cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-8 bg-primary text-white text-lg font-bold leading-normal tracking-[0.02em] shadow-lg shadow-primary/20 transition-all duration-300 ease-in-out hover:bg-brand-accent hover:-translate-y-0.5 hover:shadow-xl">
+                      <span>今日出爐品項</span>
+                    </a>
+                  </div>
+                </div>
+                <!-- Right: Hero Visual -->
+                <div class="w-full @[864px]:w-1/2 relative flex justify-center items-center">
+                  <!-- Decorative background blob -->
+                  <div
+                    class="absolute inset-0 bg-brand-surface opacity-60 blob-mask transform scale-105 z-0 translate-x-4 translate-y-4">
+                  </div>
+                  <div
+                    class="relative z-10 w-full max-w-[500px] aspect-square blob-mask bg-cover bg-center shadow-2xl shadow-brand-text/10 border-8 border-white/50"
+                    data-alt="Close up view of freshly baked rustic artisanal sourdough bread loaf cooling on a wooden cutting board with a dusting of flour in warm natural light, bakery setting"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCpvUqCLnB5AT6z-3frlWtkpYYFDeUyoJrWsX_vvtPea1Gvzz-Mz3lqZoqYt3MUWbZQV0fvJ2EUbBQo8Nfkv5XLmrxygCiuo3gZkEnMHBDDMqkuSsOHhVJBpkREfVGqf266PNJGbgY-XHOybP3ZvfrgsL6ucTn10J7UmHCQqhpm3PUC6IYYpTEk3L1mGWe-_wAtfE_cEzpnVk16aWLM1p1LwvNo8N9dk4Kcj9pr_ITZnmengkAYbC1PS07FtbksxiuAA9GEiiR5jF0i');">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

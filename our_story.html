@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>村莊故事 - 全村的希望麵包工廠</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&amp;family=Shippori+Mincho:wght@400;500;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Tailwind Configuration -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#D4A373",
+            "background": "#FAEDCD",
+            "surface": "#FEFAE0",
+            "text": "#4A3B32",
+            "muted": "#D2C5A5",
+            "accent": "#E07A5F",
+          },
+          fontFamily: {
+            "heading": ["'Zen Maru Gothic'", "'SetoFont'", "sans-serif"],
+            "body": ["'Shippori Mincho'", "serif"],
+          },
+          borderRadius: {
+            "sm": "8px",
+            "md": "16px",
+            "lg": "24px",
+            "blob": "40% 60% 70% 30% / 40% 50% 60% 50%",
+          },
+          boxShadow: {
+            "soft": "0 8px 24px rgba(74, 59, 50, 0.08)",
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: var(--color-background);
+      color: var(--color-text);
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background text-text font-body antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-primary selection:text-surface">
+  <!-- Top Navigation (Shared Component Included based on logic) -->
+  <div class="relative flex h-auto w-full flex-col bg-background group/design-root overflow-x-hidden">
+    <div class="layout-container flex h-full grow flex-col">
+      <div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-5">
+        <div class="layout-content-container flex flex-col w-full max-w-[1200px] flex-1">
+          <header
+            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-muted/30 px-4 md:px-10 py-4 bg-surface/80 backdrop-blur-md sticky top-0 z-50 rounded-lg shadow-soft transition-colors duration-300">
+            <a href="index.html" class="flex items-center gap-4 text-text hover:text-primary transition-colors">
+              <div class="size-6 text-primary">
+                <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                  <path clip-rule="evenodd"
+                    d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z"
+                    fill="currentColor" fill-rule="evenodd"></path>
+                </svg>
+              </div>
+              <h2 class="text-text text-xl font-heading font-bold leading-tight tracking-wide">全村的希望麵包工廠</h2>
+            </a>
+            <div class="hidden md:flex flex-1 justify-end gap-8">
+              <nav class="flex items-center gap-9">
+                <a class="text-text hover:text-primary transition-colors text-[16px] font-heading font-medium leading-normal"
+                  href="index.html">首頁</a>
+                <a class="text-text hover:text-primary transition-colors text-[16px] font-heading font-medium leading-normal"
+                  href="menu.html">招牌麵包</a>
+                <a class="text-primary text-[16px] font-heading font-medium leading-normal border-b-2 border-primary pb-1"
+                  href="our_story.html">村莊故事</a>
+                <a class="text-text hover:text-primary transition-colors text-[16px] font-heading font-medium leading-normal"
+                  href="visit_us.html">來訪地圖</a>
+              </nav>
+              <div class="flex gap-3">
+                <button
+                  class="flex items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-surface shadow-soft hover:bg-primary hover:text-surface transition-all duration-300 text-text">
+                  <div class="material-symbols-outlined text-[20px]">
+                    facebook
+                  </div>
+                </button>
+                <button
+                  class="flex items-center justify-center overflow-hidden rounded-full h-10 w-10 bg-surface shadow-soft hover:bg-primary hover:text-surface transition-all duration-300 text-text">
+                  <div class="material-symbols-outlined text-[20px]">
+                    photo_camera
+                  </div>
+                </button>
+              </div>
+            </div>
+          </header>
+          <!-- Main Content: Our Story -->
+          <main class="flex-grow py-16 px-4 md:px-8">
+            <!-- Header Section -->
+            <div class="text-center mb-20 relative">
+              <h1 class="font-heading text-4xl md:text-5xl font-bold text-text mb-4 inline-block relative z-10">
+                廢棄工廠的溫暖重生
+                <svg class="absolute -bottom-3 left-0 w-full h-3 text-primary/40 -z-10" preserveaspectratio="none"
+                  viewbox="0 0 200 12">
+                  <path d="M0,8 Q50,-2 100,8 T200,8" fill="none" stroke="currentColor" stroke-linecap="round"
+                    stroke-width="4"></path>
+                </svg>
+              </h1>
+              <p class="font-body text-[18px] text-text/80 max-w-2xl mx-auto mt-6 leading-relaxed">
+                我們保留了原有的老舊鋼骨，注入了手作烘焙的溫度，讓這裡成為社區居民與旅人們共享溫馨時光的所在。
+              </p>
+            </div>
+            <!-- Z-Pattern Layout Section 1 -->
+            <section class="flex flex-col lg:flex-row items-center gap-12 lg:gap-24 mb-24 max-w-[1000px] mx-auto">
+              <!-- Text Content -->
+              <div class="flex-1 order-2 lg:order-1">
+                <h2 class="font-heading text-3xl font-bold text-text mb-6">從荒蕪到麥香</h2>
+                <p class="font-body text-[18px] leading-[1.8] text-text mb-8">
+                  多年前，這裡只是一間被遺忘的廢棄工廠。當我們第一次踏入這片荒蕪，看見陽光透過殘破的屋頂灑落，心中便萌生了一個念頭：為什麼不讓這裡再次充滿生命的熱度？我們動手清理、修復，保留了工業時代的記憶，並用溫潤的木材和暖黃的燈光，將它改造為一間散發著麥香的烘焙坊。
+                </p>
+                <!-- Quote Block -->
+                <blockquote
+                  class="border-l-4 border-primary bg-primary/10 p-6 rounded-r-lg font-body text-[18px] italic text-text/90 relative">
+                  <span
+                    class="material-symbols-outlined absolute -top-4 -left-3 text-4xl text-primary/40 rotate-180 bg-background">format_quote</span>
+                  「我們相信每一塊用心揉捏的麵團，都能帶來村子裡的溫暖希望。」
+                </blockquote>
+              </div>
+              <!-- Polaroid Image -->
+              <div class="flex-1 order-1 lg:order-2 flex justify-center">
+                <div
+                  class="bg-surface p-4 pb-8 shadow-soft rounded-sm rotate-[3deg] hover:rotate-0 transition-transform duration-500 max-w-[400px] w-full border border-muted/20">
+                  <div class="aspect-square bg-muted rounded-sm overflow-hidden mb-4 relative">
+                    <img alt="rustic bakery interior with warm sunlight" class="w-full h-full object-cover"
+                      data-alt="rustic bakery interior inside an old factory with exposed brick walls, warm sunlight streaming through large windows, wooden tables, cozy atmosphere"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnHQyd8p9PpshiH7WsAvb1qSKfW2GgKuTWT7u4LdZsex5P2y1j7JCEjNyhoQJ_x1maAliALmq5vTXpw0XK6oZ9CgrmXERpG96hpuBnuXFYIxinh6q5tEeqJJDL8BQQv97SS7RfFKsy3edVhUr4Up_TGIpkasmtMHnbmKnj8CG2lPeY573ElULHi04dboDmOD9GrVueLcCBwXYxm0wGnAT2P6MJyy25f-bkEFRej3fxU0AcCCeYyHBSFKdgiViO_ExtWsatR1BuFQfH" />
+                  </div>
+                  <p class="font-heading text-center text-text/70 text-[15px]">最初的模樣，2020 秋</p>
+                </div>
+              </div>
+            </section>
+            <!-- Z-Pattern Layout Section 2 -->
+            <section class="flex flex-col lg:flex-row items-center gap-12 lg:gap-24 mb-24 max-w-[1000px] mx-auto">
+              <!-- Polaroid Image -->
+              <div class="flex-1 flex justify-center">
+                <div
+                  class="bg-surface p-4 pb-8 shadow-soft rounded-sm -rotate-[2deg] hover:rotate-0 transition-transform duration-500 max-w-[400px] w-full border border-muted/20">
+                  <div class="aspect-[4/3] bg-muted rounded-sm overflow-hidden mb-4 relative">
+                    <img alt="baker kneading dough with hands" class="w-full h-full object-cover"
+                      data-alt="close up of a baker's hands kneading fresh artisan bread dough on a wooden counter dusted with flour, warm rustic lighting"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ4745Y1kYTiTqSLTa2WmO1ciuwupOTYR2wbtN8P3d1cXDQf26FYzpGhbw8POJUNdH7PCINoYyD0Gd7TPKWrCArbRMxRK5ZWyr8pyDQoVnFvAUlMDKHpb3ipwfk0PIJPAqL_YSDC0kKmT5HkXKQjH89I2e9kb5mDxuoJUoPGp_SZcfoz2ZXhsfIIPXR0S5Y5MuiWaVrz4hn-iNg_PtYQHn72iyIAx2TImAq3Ni7b4wapUOe4brVOyfsQpu-GftY8oZHf0lqZ5JE6Oj" />
+                  </div>
+                  <p class="font-heading text-center text-text/70 text-[15px]">堅持手作的溫度</p>
+                </div>
+              </div>
+              <!-- Text Content -->
+              <div class="flex-1">
+                <h2 class="font-heading text-3xl font-bold text-text mb-6">在地食材，真實手感</h2>
+                <p class="font-body text-[18px] leading-[1.8] text-text">
+                  「全村的希望」不只是一句口號，更是我們對這片土地的承諾。我們堅持使用在地農作，親自培養野生酵母，讓麵包散發自然的酸香與麥甜。每一個麵包，都是經過長時間發酵、職人手工揉捏而成，不添加人工香料，只呈現食材最真實的風味。我們希望這份質樸的味道，能成為你日常生活中最踏實的依靠。
+                </p>
+              </div>
+            </section>
+          </main>
+          <!-- Footer -->
+          <footer class="mt-auto relative z-10">
+            <!-- Wavy border decorative element -->
+            <div class="w-full h-8 overflow-hidden absolute -top-8 left-0 text-surface">
+              <svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1200 120">
+                <path
+                  d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,111.47,192.17,94.2,234.62,82.25,278.41,70.52,321.39,56.44Z"
+                  fill="currentColor"></path>
+              </svg>
+            </div>
+            <div class="bg-surface pt-12 pb-8 px-5 rounded-t-3xl shadow-soft">
+              <div class="max-w-[1000px] mx-auto flex flex-col items-center gap-8">
+                <div class="flex items-center gap-4 text-text">
+                  <div class="size-8 text-primary">
+                    <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                      <path clip-rule="evenodd"
+                        d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z"
+                        fill="currentColor" fill-rule="evenodd"></path>
+                    </svg>
+                  </div>
+                  <h2 class="text-text text-xl font-heading font-bold">全村的希望麵包工廠</h2>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-8">
+                  <a class="text-text/70 hover:text-primary transition-colors font-heading font-medium flex items-center gap-2"
+                    href="#">
+                    <span class="material-symbols-outlined text-[20px]">social_leaderboard</span>
+                    Facebook
+                  </a>
+                  <a class="text-text/70 hover:text-primary transition-colors font-heading font-medium flex items-center gap-2"
+                    href="#">
+                    <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+                    Instagram
+                  </a>
+                </div>
+                <p class="text-muted font-body text-sm mt-4">© 全村的希望麵包工廠 All Rights Reserved.</p>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

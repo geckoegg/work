@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>招牌美食 - 全村的希望麵包工廠</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&amp;family=Zen+Maru+Gothic:wght@400;500;700&amp;display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#ec7f13",
+            "background-light": "#f8f7f6",
+            "background-dark": "#221910",
+            "surface": "#FEFAE0",
+            "text-main": "#4A3B32",
+            "accent": "#E07A5F",
+            "muted": "#D2C5A5",
+          },
+          fontFamily: {
+            "display": ["Lexend", "sans-serif"],
+            "heading": ["'Zen Maru Gothic'", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px", "md": "16px" },
+          boxShadow: {
+            'soft': '0 8px 24px rgba(74, 59, 50, 0.08)',
+            'hover': '0 12px 32px rgba(74, 59, 50, 0.12)',
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Lexend', sans-serif;
+      background-color: #FAEDCD;
+      /* Warm wheat background */
+      color: #4A3B32;
+    }
+
+    .blob-mask {
+      clip-path: polygon(50% 0%, 83% 12%, 100% 43%, 94% 78%, 68% 100%, 32% 100%, 6% 78%, 0% 43%, 17% 12%);
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .blob-mask {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-primary selection:text-white min-h-screen flex flex-col">
+  <div class="px-4 md:px-10 lg:px-40 flex flex-col py-5">
+    <header
+      class="flex items-center justify-between whitespace-nowrap border-b border-solid border-muted/30 px-4 md:px-10 py-4 bg-surface/80 backdrop-blur-md sticky top-0 z-50 rounded-lg shadow-soft transition-colors duration-300">
+      <a href="index.html" class="flex items-center gap-4 text-text-main hover:text-primary transition-colors">
+        <div class="size-6 text-primary">
+          <svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path clip-rule="evenodd"
+              d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z"
+              fill="currentColor" fill-rule="evenodd"></path>
+          </svg>
+        </div>
+        <h2 class="text-text-main text-xl font-heading font-bold leading-tight tracking-wide">全村的希望麵包工廠</h2>
+      </a>
+      <div class="hidden md:flex flex-1 justify-end gap-8">
+        <nav class="flex items-center gap-9">
+          <a class="text-text-main hover:text-primary transition-colors text-[16px] font-heading font-medium leading-normal"
+            href="index.html">首頁</a>
+          <a class="text-primary text-[16px] font-heading font-medium leading-normal border-b-2 border-primary pb-1"
+            href="menu.html">招牌麵包</a>
+          <a class="text-text-main hover:text-primary transition-colors text-[16px] font-heading font-medium leading-normal"
+            href="our_story.html">村莊故事</a>
+          <a class="text-text-main hover:text-primary transition-colors text-[16px] font-heading font-medium leading-normal"
+            href="visit_us.html">來訪地圖</a>
+        </nav>
+      </div>
+    </header>
+  </div>
+  <!-- Wavy Top Divider -->
+  <div class="w-full overflow-hidden leading-none pt-12">
+    <svg class="relative block w-full h-[50px] text-[#FAEDCD]" data-name="Layer 1" preserveAspectRatio="none"
+      viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+        fill="currentColor"></path>
+    </svg>
+  </div>
+  <main class="flex-grow pb-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-[1200px] mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <div class="flex items-center justify-center gap-3 mb-4 text-primary">
+          <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+          <h1 class="text-4xl font-bold text-text-main tracking-wide">今日新鮮出爐</h1>
+          <span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">eco</span>
+        </div>
+        <p class="text-text-main/80 text-lg">每日手工揉製，感受大地的溫暖餽贈</p>
+      </div>
+      <!-- Product Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 gap-y-12 place-items-center">
+        <!-- Product Card 1: 歐式麵包 -->
+        <article
+          class="product-card group w-full max-w-[320px] bg-surface rounded-xl p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-hover border border-muted/30">
+          <div class="w-full aspect-square mb-6 overflow-hidden flex justify-center items-center">
+            <div class="w-[90%] h-[90%] blob-mask relative bg-[#221910]">
+              <img alt="European-style bread" class="w-full h-full object-cover"
+                data-alt="Close up of a variety of rustic European style breads, dark background, artisanal lighting"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsDU2Nr0nZfcgVHkY2Rge-IwCCVsrKqhVJpxUFwRX1nRxhdpIp1VohkEwU0rAJgkjPMdwsDWjyATnTtsLbYeo6WZv_yLQ--GL4Q53MjkdRnJhefYdBeHg9BIn_LJLLOoRPaWNfYnJsXbx_cux5xb6E5KUGWDqdiLR-J9g6J6C6CWToKNK1knpzGPIrTh55YyBx_ArDVPE5iI7UhsHP_G6UlHVbKV0q8JUgOpORaCvwXMzqE81T5fyTFIwKUbXe_HuuREZZnRh_HXYn"
+                </div>
+            </div>
+            <div class="text-center">
+              <h3 class="text-xl font-bold text-text-main mb-2">歐式麵包</h3>
+              <p class="text-sm text-text-main/70 mb-4 h-[40px]">經典歐式工法，外皮脆口、組織濕潤具彈性</p>
+              <div class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+                <span class="text-accent font-bold text-xl font-display">NT$ 100</span>
+              </div>
+            </div>
+        </article>
+        <!-- Product Card 2: 瑪格莉特披薩 -->
+        <article
+          class="product-card group w-full max-w-[320px] bg-surface rounded-xl p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-hover border border-muted/30">
+          <div class="w-full aspect-square mb-6 overflow-hidden flex justify-center items-center">
+            <div class="w-[90%] h-[90%] blob-mask relative bg-[#221910]">
+              <img alt="Margherita Pizza" class="w-full h-full object-cover"
+                data-alt="Authentic Margherita pizza with fresh basil and mozzarella, thin crust, wood-fired look"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcENQF1UqxSWlSZUNG9rZFZTfiucLoLyjjkwu-EMqNV-f10oGm0203CuSGgl5PwM1hv7SmQD6QmHjBzLPO8QwFtcWS-Okh9w1ApW-J1A4DdCcbHclCVOcaZJHtTGbuMG24lnxvZXTC13LS4kKZQuEdNxtyGCXMWGJmJmyL5_QSkSwTphwX2H7sgXKTNG1LZOkp91Meoy4pvpO1kDYeLqcY2Bcsl1XbEvX_iAsbmasRA3JnaldyNPJsh0jMt_m-t2DvUWZOIimRcNNk"
+                </div>
+            </div>
+            <div class="text-center">
+              <h3 class="text-xl font-bold text-text-main mb-2">瑪格莉特披薩</h3>
+              <p class="text-sm text-text-main/70 mb-4 h-[40px]">新鮮羅勒、莫札瑞拉起司與手工番茄泥的交響曲</p>
+              <div class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+                <span class="text-accent font-bold text-xl font-display">NT$ 230</span>
+              </div>
+            </div>
+        </article>
+        <!-- Product Card 3: 蜂蜜起司披薩 -->
+        <article
+          class="product-card group w-full max-w-[320px] bg-surface rounded-xl p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-hover border border-muted/30">
+          <div class="w-full aspect-square mb-6 overflow-hidden flex justify-center items-center">
+            <div class="w-[90%] h-[90%] blob-mask relative bg-[#221910]">
+              <img alt="Honey Cheese Pizza" class="w-full h-full object-cover"
+                data-alt="Gourmet white pizza with multiple cheeses and a drizzle of golden honey, rustic wooden background"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPwoz5OejuXSrvIf09Sen5GMkrrajaZFKcHZQ_wzkOR6FmruYSZTNYeTdK8nbf9U7--2b5j3TdykFCAGDmIYHLsqf8WXrlR1D_HQlXsZ0wYQwVxlhNBXUB2o_uQ3hcjsdGmpXRosCyD3rxfjhT7JKyt2-eekY4PTeQ33lQk9xsU6VF2jRpL8btidGrMxFTzafJ08PGl_Ax1YNg1pLJE3clhrr1O6JiX-CW632ThRAgMMP3ryKL9SyvytEPSTQ76I-e95RMl-dsy9fK"
+                </div>
+            </div>
+            <div class="text-center">
+              <h3 class="text-xl font-bold text-text-main mb-2">蜂蜜起司披薩</h3>
+              <p class="text-sm text-text-main/70 mb-4 h-[40px]">多種起司融合後的鹹甜平衡，淋上在地純天然蜂蜜</p>
+              <div class="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
+                <span class="text-accent font-bold text-xl font-display">NT$ 180</span>
+              </div>
+            </div>
+        </article>
+      </div>
+      <div class="mt-16 text-center">
+        <p class="text-muted text-sm flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-base">info</span>
+          品項依當日出爐狀況為準，建議提早預訂避免向隅。
+        </p>
+      </div>
+    </div>
+  </main>
+</body>
+
+</html>
